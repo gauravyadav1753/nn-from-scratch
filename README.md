@@ -20,16 +20,21 @@ python ablate.py                         # writes results/ablations.csv and .png
 python compare_pytorch.py
 ```
 
-## Results (fill with your own numbers after running)
-| Config | Test accuracy |
-|---|---|
-| SGD lr=0.1 | XX |
-| Momentum lr=0.05 | XX |
-| Adam lr=1e-3 | XX |
-| Adam + dropout 0.3 | XX |
-| Adam + L2 1e-4 | XX |
+## Results (MNIST test accuracy after 10 epochs)
 
-Gradient check max relative error: XX (tested value on a small random net: ~2e-8)
+| Configuration | Test accuracy |
+|---|---:|
+| SGD, lr=0.1 | 97.66% |
+| Momentum, lr=0.05 | 97.94% |
+| Adam, lr=1e-3 | 97.78% |
+| Adam, lr=1e-2 | 97.43% |
+| Adam + dropout 0.3 | 98.03% |
+| Adam + L2 1e-4 | 97.80% |
+
+![MNIST ablation test accuracy by epoch](results/ablations.png)
+
+Gradient check max relative error: 2.27e-8
 
 ## Findings
-Write 4-5 honest sentences here: which optimizer converged fastest, effect of dropout/L2, what surprised you.
+
+In this 10-epoch MNIST experiment, the six configurations reached between 97.43% and 98.03% test accuracy. Adam with dropout achieved the highest final accuracy at 98.03%, narrowly above Momentum at 97.94%. Increasing Adam's learning rate from 1e-3 to 1e-2 lowered its final accuracy from 97.78% to 97.43%, so the higher rate was less effective in this run. L2 regularization reached 97.80%, nearly the same as plain Adam; these are single-run results, so the small differences do not establish that one configuration is generally better. The numerical gradient check's maximum relative error was 2.27e-8, indicating close agreement for the parameters checked.
